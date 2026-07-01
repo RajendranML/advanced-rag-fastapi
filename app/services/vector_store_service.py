@@ -101,3 +101,35 @@ class VectorStoreService:
             "total_chunks": total_chunks,
             "sample_chunks": sample_chunks
         }
+    
+    def debug_peek(self, limit: int = 10):
+        """
+        Returns sample chunks stored inside ChromaDB.
+        """
+
+        collection = self.vector_store._collection
+
+        data = collection.get(
+            limit=limit,
+            include=["documents", "metadatas"]
+        )
+
+        ids = data.get("ids", [])
+        documents = data.get("documents", [])
+        metadatas = data.get("metadatas", [])
+
+        sample_chunks = []
+
+        for i in range(len(ids)):
+            sample_chunks.append({
+                "id": ids[i],
+                "content": documents[i],
+                "metadata": metadatas[i]
+            })
+
+        return {
+            "collection_name": collection.name,
+            "persist_directory": self.vector_store._persist_directory,
+            "total_chunks": collection.count(),
+            "sample_chunks": sample_chunks
+        }

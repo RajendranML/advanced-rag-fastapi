@@ -159,7 +159,7 @@ Create a `.env` file.
 GOOGLE_API_KEY=YOUR_API_KEY
 
 LLM_MODEL=gemini-1.5-flash
-EMBEDDING_MODEL=models/text-embedding-004
+EMBEDDING_MODEL=models/gemini-embedding-2
 
 UPLOAD_DIR=uploaded_docs
 CHROMA_PERSIST_DIR=chroma_db
